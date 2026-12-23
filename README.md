@@ -5,34 +5,21 @@ First Place @ Hack the North, North America's largest hackathon. Visit [our devp
 
 ## Get started
 
-Install [Node.js 22](https://nodejs.org/), [Bun](https://bun.sh/) and [FFmpeg](https://ffmpeg.org/download.html). Start Redis on port 6379.
+1. Select **New film**, describe your idea and choose a duration.
+2. Paste your [fal API key](https://fal.ai/dashboard/keys) and select **Generate film**. Generation uses your fal credits.
+3. Keep the tab open. When your film is ready, select **Open original video** to save it.
+
+<details>
+<summary>Run locally</summary>
+
+With [Node.js 22](https://nodejs.org/) installed, run these commands from the repo root.
 
 ```sh
-git clone https://github.com/emmaashi/Stu3dio.git
-cd Stu3dio
+cd frontend
+npm ci
+npm run dev
 ```
 
-1. In a fresh Supabase test project, run the [SQL migrations](backend/supabase/migrations) in filename order. Create a public `htn2025` storage bucket and allow backend uploads.
-2. Create `backend/.env` with your Supabase credentials and API keys from [Google AI Studio](https://aistudio.google.com/apikey) and [fal.ai](https://fal.ai/dashboard/keys).
+Open [localhost:3000](http://localhost:3000).
 
-   ```dotenv
-   SUPABASE_URL=
-   SUPABASE_ANON_KEY=
-   GEMINI_API_KEY=
-   FAL_KEY=
-   ```
-
-3. Update the text and image model IDs in [gemini.ts](backend/src/ai/gemini.ts) to [supported Gemini models](https://ai.google.dev/gemini-api/docs/models). The default text model has been [retired](https://ai.google.dev/gemini-api/docs/deprecations).
-4. From the repo root, start each server in its own terminal.
-
-   ```sh
-   # Terminal 1
-   cd backend && bun install && bun run dev
-   ```
-
-   ```sh
-   # Terminal 2
-   cd frontend && npm ci && npm run dev
-   ```
-
-Open [localhost:3000](http://localhost:3000), select **New film** and describe your idea. Generation uses your API credits.
+</details>
